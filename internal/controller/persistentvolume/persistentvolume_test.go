@@ -53,9 +53,7 @@ func Test_shouldReconcileBasedOnDriver(t *testing.T) {
 			name: "Object under deletion returns false",
 			args: args{
 				obj: &corev1.PersistentVolume{
-					ObjectMeta: metav1.ObjectMeta{
-						DeletionTimestamp: &metav1.Time{Time: time.Now()},
-					},
+					DeletionTimestamp: &metav1.Time{Time: time.Now()},
 				},
 				driverName: rbdDriver,
 			},
@@ -65,9 +63,7 @@ func Test_shouldReconcileBasedOnDriver(t *testing.T) {
 			name: "Missing annotation returns true",
 			args: args{
 				obj: &corev1.PersistentVolume{
-					ObjectMeta: metav1.ObjectMeta{
-						Annotations: map[string]string{},
-					},
+					Annotations: map[string]string{},
 				},
 				driverName: rbdDriver,
 			},
@@ -77,10 +73,8 @@ func Test_shouldReconcileBasedOnDriver(t *testing.T) {
 			name: "Annotation matches driver returns true",
 			args: args{
 				obj: &corev1.PersistentVolume{
-					ObjectMeta: metav1.ObjectMeta{
-						Annotations: map[string]string{
-							"pv.kubernetes.io/provisioned-by": rbdDriver,
-						},
+					Annotations: map[string]string{
+						"pv.kubernetes.io/provisioned-by": rbdDriver,
 					},
 				},
 				driverName: rbdDriver,
@@ -91,10 +85,8 @@ func Test_shouldReconcileBasedOnDriver(t *testing.T) {
 			name: "Annotation does not match driver returns false",
 			args: args{
 				obj: &corev1.PersistentVolume{
-					ObjectMeta: metav1.ObjectMeta{
-						Annotations: map[string]string{
-							"pv.kubernetes.io/provisioned-by": "cephfs.csi.ceph.com",
-						},
+					Annotations: map[string]string{
+						"pv.kubernetes.io/provisioned-by": "cephfs.csi.ceph.com",
 					},
 				},
 				driverName: rbdDriver,
@@ -125,7 +117,7 @@ func Test_getVolumeAttributesClassParameters(t *testing.T) {
 	}
 
 	existingVAC := &storagev1.VolumeAttributesClass{
-		ObjectMeta: metav1.ObjectMeta{Name: "qos-gold"},
+		Name:       "qos-gold",
 		DriverName: "rbd.csi.ceph.com",
 		Parameters: map[string]string{
 			"maxReadIops":  "1000",
