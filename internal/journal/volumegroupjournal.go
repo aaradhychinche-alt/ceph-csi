@@ -98,16 +98,14 @@ var _ VolumeGroupJournal = &volumeGroupJournalConnection{}
 // NewCSIVolumeGroupJournal returns an instance of VolumeGroupJournal for groups.
 func NewCSIVolumeGroupJournal(suffix string) VolumeGroupJournalConfig {
 	return VolumeGroupJournalConfig{
-		Config: Config{
-			csiDirectory:            "csi.groups." + suffix,
-			csiDirectoryShards:      defaultCSIDirectoryShards,
-			csiNameKeyPrefix:        "csi.volume.group.",
-			cephUUIDDirectoryPrefix: "csi.volume.group.",
-			csiImageKey:             "csi.groupname",
-			csiNameKey:              "csi.volname",
-			namespace:               "",
-		},
-		csiCreationTimeKey: "csi.creationtime",
+		csiDirectory:            "csi.groups." + suffix,
+		csiDirectoryShards:      defaultCSIDirectoryShards,
+		csiNameKeyPrefix:        "csi.volume.group.",
+		cephUUIDDirectoryPrefix: "csi.volume.group.",
+		csiImageKey:             "csi.groupname",
+		csiNameKey:              "csi.volname",
+		namespace:               "",
+		csiCreationTimeKey:      "csi.creationtime",
 	}
 }
 
