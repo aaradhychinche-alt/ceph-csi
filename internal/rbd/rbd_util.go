@@ -925,13 +925,13 @@ func (rv *rbdVolume) deleteTempImage(ctx context.Context) error {
 
 func (ri *rbdImage) getCloneDepth(ctx context.Context) (uint, error) {
 	var depth uint
-	vol := rbdVolume{}
-
-	vol.Pool = ri.Pool
-	vol.Monitors = ri.Monitors
-	vol.RbdImageName = ri.RbdImageName
-	vol.RadosNamespace = ri.RadosNamespace
-	vol.conn = ri.conn.Copy()
+	vol := rbdVolume{
+		Pool:           ri.Pool,
+		Monitors:       ri.Monitors,
+		RbdImageName:   ri.RbdImageName,
+		RadosNamespace: ri.RadosNamespace,
+		conn:           ri.conn.Copy(),
+	}
 	defer vol.Destroy(ctx)
 
 	for {

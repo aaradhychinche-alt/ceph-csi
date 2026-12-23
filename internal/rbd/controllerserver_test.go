@@ -165,60 +165,50 @@ func TestToCSIVolume(t *testing.T) {
 		{
 			name: "all attributes set",
 			rv: &rbdVolume{
-				rbdImage: rbdImage{
-					VolID:        "0001-unique-volume-id",
-					Pool:         "ecpool",
-					JournalPool:  "replicapool",
-					RbdImageName: "csi-vol-01234-5678-90abc",
-				},
+				VolID:        "0001-unique-volume-id",
+				Pool:         "ecpool",
+				JournalPool:  "replicapool",
+				RbdImageName: "csi-vol-01234-5678-90abc",
 			},
 			wantErr: false,
 		},
 		{
 			name: "missing volume-id",
 			rv: &rbdVolume{
-				rbdImage: rbdImage{
-					VolID:        "",
-					Pool:         "ecpool",
-					JournalPool:  "replicapool",
-					RbdImageName: "csi-vol-01234-5678-90abc",
-				},
+				VolID:        "",
+				Pool:         "ecpool",
+				JournalPool:  "replicapool",
+				RbdImageName: "csi-vol-01234-5678-90abc",
 			},
 			wantErr: true,
 		},
 		{
 			name: "missing pool",
 			rv: &rbdVolume{
-				rbdImage: rbdImage{
-					VolID:        "0001-unique-volume-id",
-					Pool:         "",
-					JournalPool:  "replicapool",
-					RbdImageName: "csi-vol-01234-5678-90abc",
-				},
+				VolID:        "0001-unique-volume-id",
+				Pool:         "",
+				JournalPool:  "replicapool",
+				RbdImageName: "csi-vol-01234-5678-90abc",
 			},
 			wantErr: true,
 		},
 		{
 			name: "missing journal-pool",
 			rv: &rbdVolume{
-				rbdImage: rbdImage{
-					VolID:        "0001-unique-volume-id",
-					Pool:         "ecpool",
-					JournalPool:  "",
-					RbdImageName: "csi-vol-01234-5678-90abc",
-				},
+				VolID:        "0001-unique-volume-id",
+				Pool:         "ecpool",
+				JournalPool:  "",
+				RbdImageName: "csi-vol-01234-5678-90abc",
 			},
 			wantErr: true,
 		},
 		{
 			name: "missing image-name",
 			rv: &rbdVolume{
-				rbdImage: rbdImage{
-					VolID:        "0001-unique-volume-id",
-					Pool:         "ecpool",
-					JournalPool:  "",
-					RbdImageName: "",
-				},
+				VolID:        "0001-unique-volume-id",
+				Pool:         "ecpool",
+				JournalPool:  "",
+				RbdImageName: "",
 			},
 			wantErr: true,
 		},

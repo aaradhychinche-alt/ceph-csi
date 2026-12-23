@@ -35,10 +35,8 @@ func TestToCSISnapshot(t *testing.T) {
 		{
 			name: "all attributes set",
 			rs: &rbdSnapshot{
-				rbdImage: rbdImage{
-					VolID:     "0001-unique-snapshot-id",
-					CreatedAt: &now,
-				},
+				VolID:          "0001-unique-snapshot-id",
+				CreatedAt:      &now,
 				SourceVolumeID: "0001-unique-volume-id",
 			},
 			wantErr: false,
@@ -46,10 +44,8 @@ func TestToCSISnapshot(t *testing.T) {
 		{
 			name: "missing volume-id",
 			rs: &rbdSnapshot{
-				rbdImage: rbdImage{
-					VolID:     "",
-					CreatedAt: &now,
-				},
+				VolID:          "",
+				CreatedAt:      &now,
 				SourceVolumeID: "0001-unique-volume-id",
 			},
 			wantErr: true,
@@ -57,10 +53,8 @@ func TestToCSISnapshot(t *testing.T) {
 		{
 			name: "missing source-volume-id",
 			rs: &rbdSnapshot{
-				rbdImage: rbdImage{
-					VolID:     "0001-unique-snapshot-id",
-					CreatedAt: &now,
-				},
+				VolID:          "0001-unique-snapshot-id",
+				CreatedAt:      &now,
 				SourceVolumeID: "",
 			},
 			wantErr: true,
@@ -68,10 +62,8 @@ func TestToCSISnapshot(t *testing.T) {
 		{
 			name: "missing creation-time",
 			rs: &rbdSnapshot{
-				rbdImage: rbdImage{
-					VolID:     "0001-unique-snapshot-id",
-					CreatedAt: nil,
-				},
+				VolID:          "0001-unique-snapshot-id",
+				CreatedAt:      nil,
 				SourceVolumeID: "0001-unique-volume-id",
 			},
 			wantErr: true,
@@ -95,11 +87,9 @@ func Test_rbdSnapFromSnapshot(t *testing.T) {
 
 	// Create test data
 	validRbdSnap := &rbdSnapshot{
-		rbdImage: rbdImage{
-			VolID:     "testVolID",
-			Pool:      "testPool",
-			ClusterID: "testClusterID",
-		},
+		VolID:     "testVolID",
+		Pool:      "testPool",
+		ClusterID: "testClusterID",
 	}
 
 	// Mock types.Snapshot that's not an rbdSnapshot

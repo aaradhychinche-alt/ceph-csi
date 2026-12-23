@@ -49,7 +49,7 @@ func TestIsClone(t *testing.T) {
 		{
 			name:       "parent is the temp clone of this image",
 			imageName:  "myimage",
-			parentName: (&rbdVolume{rbdImage: rbdImage{RbdImageName: "myimage"}}).generateTempCloneName(),
+			parentName: (&rbdVolume{RbdImageName: "myimage"}).generateTempCloneName(),
 			want:       true,
 		},
 		{
@@ -61,7 +61,7 @@ func TestIsClone(t *testing.T) {
 		{
 			name:       "parent ends with temp suffix but belongs to a different image",
 			imageName:  "myimage",
-			parentName: (&rbdVolume{rbdImage: rbdImage{RbdImageName: "otherimage"}}).generateTempCloneName(),
+			parentName: (&rbdVolume{RbdImageName: "otherimage"}).generateTempCloneName(),
 			want:       false,
 		},
 	}
@@ -69,10 +69,8 @@ func TestIsClone(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			rv := &rbdVolume{
-				rbdImage: rbdImage{
-					RbdImageName: tt.imageName,
-					ParentName:   tt.parentName,
-				},
+				RbdImageName: tt.imageName,
+				ParentName:   tt.parentName,
 			}
 			assert.Equal(t, tt.want, rv.isClone())
 		})

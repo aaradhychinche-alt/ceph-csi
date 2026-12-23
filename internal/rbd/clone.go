@@ -129,8 +129,9 @@ func (rv *rbdVolume) generateTempCloneName() string {
 }
 
 func (rv *rbdVolume) generateTempClone() *rbdVolume {
-	tempClone := rbdVolume{}
-	tempClone.conn = rv.conn.Copy()
+	tempClone := rbdVolume{
+		conn: rv.conn.Copy(),
+	}
 	// Use the parent volume's image features (from StorageClass) and ensure
 	// that layering and deep-flatten are always enabled, as these are
 	// required for the flatten operation on the temporary clone.
