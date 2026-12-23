@@ -225,7 +225,7 @@ func TestListenerRPCAddressFamily(t *testing.T) {
 			t.Parallel()
 			client := &listenerGatewayClient{}
 			gateway := &GatewayRpcClient{client: client}
-			listener := ListenerDetails{GatewayAddress: GatewayAddress{Address: address, Port: 4420}, Hostname: "gw"}
+			listener := ListenerDetails{Address: address, Port: 4420, Hostname: "gw"}
 			family := pb.AddressFamily_ipv6
 			if address == "192.0.2.1" {
 				family = pb.AddressFamily_ipv4
@@ -328,10 +328,8 @@ func TestResolveListeners(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			listener := ListenerDetails{
-				GatewayAddress: GatewayAddress{
-					Address: test.address,
-					Port:    4420,
-				},
+				Address:       test.address,
+				Port:          4420,
 				Hostname:      test.hostname,
 				AddressFamily: test.family,
 			}
@@ -357,18 +355,14 @@ func TestResolveListenersPartialFailure(t *testing.T) {
 	t.Parallel()
 	listeners, err := ResolveListeners(context.Background(), []ListenerDetails{
 		{
-			GatewayAddress: GatewayAddress{
-				Address: "::",
-				Port:    4420,
-			},
+			Address:       "::",
+			Port:          4420,
 			Hostname:      "192.0.2.1",
 			AddressFamily: addressFamilyIPv6,
 		},
 		{
-			GatewayAddress: GatewayAddress{
-				Address: "::",
-				Port:    4420,
-			},
+			Address:       "::",
+			Port:          4420,
 			Hostname:      "2001:db8::1",
 			AddressFamily: addressFamilyIPv6,
 		},

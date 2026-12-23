@@ -847,10 +847,8 @@ func ConvertListenersFromProto(protoListeners []*pb.ListenerInfo) []ListenerDeta
 	listeners := make([]ListenerDetails, 0, len(protoListeners))
 	for _, l := range protoListeners {
 		listeners = append(listeners, ListenerDetails{
-			GatewayAddress: GatewayAddress{
-				Address: l.GetTraddr(),
-				Port:    l.GetTrsvcid(),
-			},
+			Address:       l.GetTraddr(),
+			Port:          l.GetTrsvcid(),
 			Hostname:      l.GetHostName(),
 			AddressFamily: l.GetAdrfam().String(),
 		})

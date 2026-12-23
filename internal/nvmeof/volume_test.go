@@ -30,31 +30,31 @@ func TestSetListenersWithDefaults(t *testing.T) {
 	}{
 		{
 			in: []ListenerDetails{
-				{Hostname: "nvmeof-gw-a", GatewayAddress: GatewayAddress{Port: 0, Address: ""}},
-				{Hostname: "nvmeof-gw-b", GatewayAddress: GatewayAddress{Port: 1234, Address: ""}},
-				{Hostname: "nvmeof-gw-c", GatewayAddress: GatewayAddress{Port: 0, Address: "10.92.3.12"}},
-				{Hostname: "nvmeof-gw-d", GatewayAddress: GatewayAddress{Port: 1234, Address: "10.92.3.13"}},
+				{Hostname: "nvmeof-gw-a", Port: 0, Address: ""},
+				{Hostname: "nvmeof-gw-b", Port: 1234, Address: ""},
+				{Hostname: "nvmeof-gw-c", Port: 0, Address: "10.92.3.12"},
+				{Hostname: "nvmeof-gw-d", Port: 1234, Address: "10.92.3.13"},
 			},
 			out: []ListenerDetails{
 				{
-					Hostname:       "nvmeof-gw-a",
-					AddressFamily:  addressFamilyIPv4,
-					GatewayAddress: GatewayAddress{Port: 4420, Address: "0.0.0.0"},
+					Hostname:      "nvmeof-gw-a",
+					AddressFamily: addressFamilyIPv4,
+					Port:          4420, Address: "0.0.0.0",
 				},
 				{
-					Hostname:       "nvmeof-gw-b",
-					AddressFamily:  addressFamilyIPv4,
-					GatewayAddress: GatewayAddress{Port: 1234, Address: "0.0.0.0"},
+					Hostname:      "nvmeof-gw-b",
+					AddressFamily: addressFamilyIPv4,
+					Port:          1234, Address: "0.0.0.0",
 				},
 				{
-					Hostname:       "nvmeof-gw-c",
-					AddressFamily:  addressFamilyIPv4,
-					GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.12"},
+					Hostname:      "nvmeof-gw-c",
+					AddressFamily: addressFamilyIPv4,
+					Port:          4420, Address: "10.92.3.12",
 				},
 				{
-					Hostname:       "nvmeof-gw-d",
-					AddressFamily:  addressFamilyIPv4,
-					GatewayAddress: GatewayAddress{Port: 1234, Address: "10.92.3.13"},
+					Hostname:      "nvmeof-gw-d",
+					AddressFamily: addressFamilyIPv4,
+					Port:          1234, Address: "10.92.3.13",
 				},
 			},
 		},
@@ -79,7 +79,7 @@ func TestSetupListeners(t *testing.T) {
 			name:      "valid listeners JSON",
 			jsonInput: `[{"hostname": "nvmeof-gw-a", "port": 4420, "address": "10.92.3.12"}]`,
 			expected: []ListenerDetails{
-				{Hostname: "nvmeof-gw-a", GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.12"}},
+				{Hostname: "nvmeof-gw-a", Port: 4420, Address: "10.92.3.12"},
 			},
 			expectError: false,
 		},
@@ -146,9 +146,9 @@ func TestSetFromParameters(t *testing.T) {
 				},
 				ListenerInfo: []ListenerDetails{
 					{
-						Hostname:       "nvmeof-gw-a",
-						AddressFamily:  addressFamilyIPv4,
-						GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.12"},
+						Hostname:      "nvmeof-gw-a",
+						AddressFamily: addressFamilyIPv4,
+						Port:          4420, Address: "10.92.3.12",
 					},
 				},
 			},
@@ -176,9 +176,9 @@ func TestSetFromParameters(t *testing.T) {
 				},
 				ListenerInfo: []ListenerDetails{
 					{
-						Hostname:       "nvmeof-gw-b",
-						AddressFamily:  addressFamilyIPv4,
-						GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.13"},
+						Hostname:      "nvmeof-gw-b",
+						AddressFamily: addressFamilyIPv4,
+						Port:          4420, Address: "10.92.3.13",
 					},
 				},
 			},
@@ -205,9 +205,9 @@ func TestSetFromParameters(t *testing.T) {
 				},
 				ListenerInfo: []ListenerDetails{
 					{
-						Hostname:       "nvmeof-gw-b",
-						AddressFamily:  addressFamilyIPv4,
-						GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.13"},
+						Hostname:      "nvmeof-gw-b",
+						AddressFamily: addressFamilyIPv4,
+						Port:          4420, Address: "10.92.3.13",
 					},
 				},
 			},
@@ -249,9 +249,9 @@ func TestSetFromParameters(t *testing.T) {
 				},
 				ListenerInfo: []ListenerDetails{
 					{
-						Hostname:       "nvmeof-gw-a",
-						AddressFamily:  addressFamilyIPv4,
-						GatewayAddress: GatewayAddress{Port: 4420, Address: "10.92.3.12"},
+						Hostname:      "nvmeof-gw-a",
+						AddressFamily: addressFamilyIPv4,
+						Port:          4420, Address: "10.92.3.12",
 					},
 				},
 			},
