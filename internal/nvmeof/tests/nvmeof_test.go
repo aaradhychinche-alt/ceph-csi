@@ -80,10 +80,8 @@ func TestRealGateway(t *testing.T) {
 		NamespaceID:  0, // will be set after namespace creation
 		ListenerInfo: []nvmeof.ListenerDetails{
 			{
-				GatewayAddress: nvmeof.GatewayAddress{
-					Address: config.Address,
-					Port:    uint32(nvmeofListenerPort),
-				},
+				Address:  config.Address,
+				Port:     uint32(nvmeofListenerPort),
 				Hostname: hostname,
 			},
 		},
