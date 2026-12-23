@@ -82,10 +82,8 @@ func TestPolulateVolumeContext(t *testing.T) {
 		NamespaceUUID: "c1a0223f-a9ba-4f10-89c2-7496ad50e026",
 		ListenerInfo: []nvmeof.ListenerDetails{
 			{
-				GatewayAddress: nvmeof.GatewayAddress{
-					Address: "127.0.0.1",
-					Port:    4420,
-				},
+				Address:  "127.0.0.1",
+				Port:     4420,
 				Hostname: "localhost",
 			},
 		},
