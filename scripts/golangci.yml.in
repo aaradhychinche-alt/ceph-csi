@@ -127,8 +127,6 @@ linters:
     modernize:
       disable:
         - newexpr
-        # https://github.com/ceph/ceph-csi/issues/6874
-        - embedlit
     lll:
       line-length: 120
       tab-width: 1
