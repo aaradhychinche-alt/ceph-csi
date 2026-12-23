@@ -74,9 +74,7 @@ type awsSTSMetadataKMS struct {
 
 func initAWSSTSMetadataKMS(args ProviderInitArgs) (EncryptionKMS, error) {
 	kms := &awsSTSMetadataKMS{
-		awsMetadataKMS: awsMetadataKMS{
-			namespace: args.Tenant,
-		},
+		namespace: args.Tenant,
 	}
 
 	// get secret name if set, else use default.

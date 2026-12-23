@@ -53,12 +53,13 @@ func newDefaultTestDummy() EncryptionKMS {
 }
 
 func newSecretsMetadataTestDummy() EncryptionKMS {
-	smKMS := secretsMetadataKMS{}
-	smKMS.Secrets = map[string]string{
-		encryptionPassphraseKey: "test dummy passphrase",
+	smKMS := secretsMetadataKMS{
+		Secrets: map[string]string{
+			encryptionPassphraseKey: "test dummy passphrase",
+		},
+		Tenant: "tenant",
+		Config: nil,
 	}
-	smKMS.Tenant = "tenant"
-	smKMS.Config = nil
 
 	return smKMS
 }
